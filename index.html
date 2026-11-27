@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;800&family=Source+Serif+4:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<title>Rak Bersama - Donor Buku Kampus</title>
+<meta name="description" content="Donasikan buku bekasmu untuk perpustakaan desa dan taman baca. Daftar di sini.">
+</head><body>
+<a class="skip" href="#utama">Lewati ke konten</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">Rak Bersama</a>
+  <nav aria-label="Navigasi utama"><ul>
+    <li><a href="index.html#tentang">Tentang</a></li>
+    <li><a href="index.html#jenis">Jenis buku</a></li>
+    <li><a href="index.html#jadwal">Jadwal</a></li>
+    <li><a href="index.html#daftar">Daftar</a></li>
+    <li><a id="authLink" href="login.html" >Masuk</a></li>
+  </ul></nav>
+</div></header>
+<main id="utama">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Buku yang selesai kamu baca, mulai dibaca orang lain.</h1>
+    <p>Rak Bersama mengumpulkan buku bekas dari mahasiswa dan masyarakat untuk disalurkan ke taman baca dan perpustakaan desa.</p>
+    <a class="btn" href="#daftar">Daftar jadi donatur</a><a class="btn alt" href="#jadwal">Lihat jadwal</a>
+  </div>
+  <div class="spines" aria-hidden="true">
+    <span style="--h:55%;--c:#e8b04a"></span><span style="--h:80%;--c:#b3402f"></span><span style="--h:65%;--c:#f6f7f4"></span>
+    <span style="--h:95%;--c:#1f6f6a"></span><span style="--h:70%;--c:#e8b04a"></span><span style="--h:85%;--c:#8fb8a8"></span>
+    <span style="--h:50%;--c:#b3402f"></span><span style="--h:75%;--c:#f6f7f4"></span><span style="--h:90%;--c:#e8b04a"></span>
+    <span style="--h:60%;--c:#1f6f6a"></span>
+  </div>
+</div></div>
+
+<section id="tentang"><div class="wrap split">
+  <div>
+    <h2>Tentang kegiatan</h2>
+    <p>Kegiatan donor buku diselenggarakan panitia kampus selama dua pekan. Buku yang terkumpul disortir oleh relawan, lalu diserahkan ke mitra taman baca. Siapa pun boleh ikut, baik mahasiswa maupun masyarakat umum.</p>
+    <p>ITB Stikom Bali dan YozoraFundraiser.</p>
+  </div>
+  <figure>
+      <img src="assets/donasibuku.jpg" alt="donasibuku" width="400" height="260"> 
+    <figcaption>Kegiatan Donasi Sebelumnya oleh ITB Stikom Bali(gambar hanya contoh).</figcaption>
+  </figure>
+</div></section>
+
+<section id="jenis" class="alt-bg"><div class="wrap">
+  <h2>Jenis buku yang diterima</h2>
+  <div class="grid">
+    <article class="card"><h3>Buku pelajaran dan kuliah</h3><p>Edisi masih relevan, halaman utuh.</p></article>
+    <article class="card"><h3>Buku anak</h3><p>Cerita bergambar dan buku aktivitas.</p></article>
+    <article class="card"><h3>Novel dan fiksi</h3><p>Novel, kumpulan cerpen, dan puisi.</p></article>
+    <article class="card"><h3>Sains dan teknologi</h3><p>Populer maupun referensi dasar.</p></article>
+    <article class="card"><h3>Agama dan filsafat</h3><p>Bacaan umum dan pengantar.</p></article>
+    <article class="card"><h3>Komik dan majalah</h3><p>Komik serial dan majalah edisi lengkap.</p></article>
+  </div>
+  <p class="hint">Tidak diterima: buku rusak berat, bajakan, atau bermuatan kebencian.</p>
+</div></section>
+
+<section id="jadwal"><div class="wrap">
+  <h2>Jadwal dan lokasi</h2>
+  <div class="table-wrap"><table>
+    <caption class="hint" style="text-align:left;padding:.5rem .8rem">Contoh data, sesuaikan dengan acara Anda.</caption>
+    <thead><tr><th scope="col">Tahap</th><th scope="col">Tanggal</th><th scope="col">Lokasi</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Pembukaan dan penyerahan buku</th><td>7 Desember 2026</td><td>Lobi Perpustakaan Pusat</td></tr>
+      <tr><th scope="row">Titik kumpul harian</th><td>8 - 16 Desember 2026</td><td>Sekretariat BEM, jam 09.00-15.00</td></tr>
+      <tr><th scope="row">Sortir bersama relawan</th><td>17 Desember 2026</td><td>Aula Gedung B</td></tr>
+      <tr><th scope="row">Penyaluran ke taman baca</th><td>19 Desember 2026</td><td>Mitra taman baca</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="daftar" class="alt-bg"><div class="wrap">
+  <h2>Formulir pendaftaran donatur</h2>
+  <div id="feedback" role="status" aria-live="polite"></div>
+  <form id="formDaftar" class="box" novalidate>
+    <div class="fields">
+      <div class="field"><label for="nama">Nama lengkap</label><input id="nama" name="nama" type="text" autocomplete="name" aria-describedby="err-nama"><p class="error" id="err-nama"></p></div>
+      <div class="field"><label for="nim">NIM / ID donatur</label><input id="nim" name="nim" type="text" inputmode="numeric" maxlength="9" aria-describedby="err-nim"><p class="error" id="err-nim"></p></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="err-email"><p class="error" id="err-email"></p></div>
+      <div class="field"><label for="telepon">Nomor HP</label><input id="telepon" name="telepon" type="tel" placeholder="081234567890" aria-describedby="err-telepon"><p class="error" id="err-telepon"></p></div>
+      <div class="field"><label for="jenis">Jenis buku yang disumbangkan</label>
+        <select id="jenis" name="jenis" aria-describedby="err-jenis">
+          <option value="">-- Pilih jenis buku --</option>
+          <option>Buku pelajaran dan kuliah</option><option>Buku anak</option><option>Novel dan fiksi</option>
+          <option>Sains dan teknologi</option><option>Agama dan filsafat</option><option>Komik dan majalah</option>
+        </select><p class="error" id="err-jenis"></p></div>
+      <div class="field"><label for="jumlah">Jumlah buku</label><input id="jumlah" name="jumlah" type="number" min="1" step="1" inputmode="numeric" aria-describedby="hint-jumlah err-jumlah"><span class="hint" id="hint-jumlah">Bilangan bulat positif, maksimal 200.</span><p class="error" id="err-jumlah"></p></div>
+      <fieldset class="field"><legend>Kondisi buku</legend>
+        <div><label class="opt"><input type="radio" name="kondisi" value="Sangat baik">Sangat baik</label>
+        <label class="opt"><input type="radio" name="kondisi" value="Layak baca">Layak baca</label></div>
+        <p class="error" id="err-kondisi"></p></fieldset>
+      <div class="field"><label for="tanggal">Tanggal penyerahan</label><input id="tanggal" name="tanggal" type="date" aria-describedby="err-tanggal"><p class="error" id="err-tanggal"></p></div>
+      <div class="field full"><label for="catatan">Catatan (opsional)</label><textarea id="catatan" name="catatan" rows="3" maxlength="200"></textarea></div>
+      <div class="field full"><label class="opt"><input type="checkbox" name="setuju" id="setuju">Saya bersedia menyerahkan buku sesuai jadwal dan buku tersebut milik saya sendiri.</label><p class="error" id="err-setuju"></p></div>
+    </div>
+    <p><button class="btn" type="submit">Kirim pendaftaran</button> <button class="btn alt" type="reset" style="color:var(--teal)">Kosongkan</button></p>
+  </form>
+
+  <h3 style="margin-top:2.5rem">Data pendaftaran</h3>
+  <div class="table-wrap"><table id="tabelDaftar">
+    <thead><tr><th scope="col">No</th><th scope="col">Nama</th><th scope="col">Jenis buku</th><th scope="col">Jumlah</th><th scope="col">Penyerahan</th><th scope="col">Aksi</th></tr></thead>
+    <tbody></tbody>
+    <tfoot><tr><td colspan="6" id="totalBuku"></td></tr></tfoot>
+  </table></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p>Rak Bersama &copy; 2026 &mdash; proyek Tugas 1 Pemrograman Web. I Kadek Gede Hari Anggara, NIM 240040050. Data hanya tersimpan di browser Anda.</p></div></footer>
+<script src="js/common.js"></script><script src="js/register.js"></script>
+</body></html>

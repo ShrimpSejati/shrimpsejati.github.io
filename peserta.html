@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;800&family=Source+Serif+4:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css"><title>Halaman Peserta - Rak Bersama</title></head><body>
+<a class="skip" href="#utama">Lewati ke konten</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">Rak Bersama</a>
+  <nav aria-label="Navigasi utama"><ul>
+    <li><a href="index.html#tentang">Tentang</a></li>
+    <li><a href="index.html#jenis">Jenis buku</a></li>
+    <li><a href="index.html#jadwal">Jadwal</a></li>
+    <li><a href="index.html#daftar">Daftar</a></li>
+    <li><a id="authLink" href="login.html" aria-current="page">Masuk</a></li>
+  </ul></nav>
+</div></header>
+<main id="utama"><div class="wrap" style="padding:3rem 0 4rem">
+  <div id="noSession" hidden class="narrow" style="margin-top:0">
+    <div class="msg bad" role="alert">Sesi tidak ditemukan atau sudah berakhir. Silakan masuk terlebih dahulu.</div>
+    <a class="btn" href="login.html">Ke halaman masuk</a>
+  </div>
+  <div id="content" hidden>
+    <p class="hint" style="font-weight:800;letter-spacing:.12em;color:var(--green2)">DASHBOARD PESERTA</p><h1 id="salam"></h1>
+    <p class="hint" id="tokenInfo"></p><h2 style="font-size:1.45rem;margin-top:2rem">Ringkasan donasi</h2>
+    <div class="stats">
+      <div class="stat"><b id="statDonatur">0</b>pendaftaran</div>
+      <div class="stat"><b id="statBuku">0</b>buku dijanjikan</div>
+      <div class="stat"><strong>Rincian per jenis</strong><ul id="rincian"></ul></div>
+    </div>
+    <h2 style="font-size:1.45rem;margin:2.2rem 0 1rem">Daftar donasi masuk</h2><div class="table-wrap"><table id="tabelPeserta">
+      <thead><tr><th scope="col">No</th><th scope="col">Nama</th><th scope="col">Jenis buku</th><th scope="col">Jumlah</th><th scope="col">Penyerahan</th></tr></thead>
+      <tbody></tbody><tfoot><tr><td colspan="5" id="totalBuku"></td></tr></tfoot>
+    </table></div>
+    <p><button class="btn" id="logout" type="button">Keluar</button></p>
+  </div>
+</div></main>
+<footer><div class="wrap"><p>Rak Bersama &copy; 2026 &mdash; proyek Tugas 1 Pemrograman Web. Sawako, NIM 240040050. Data hanya tersimpan di browser Anda.</p></div></footer>
+<script src="js/common.js"></script><script src="js/peserta.js"></script>
+</body></html>

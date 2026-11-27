@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;800&family=Source+Serif+4:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css"><title>Masuk - Rak Bersama</title></head><body>
+<a class="skip" href="#utama">Lewati ke konten</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">Rak Bersama</a>
+  <nav aria-label="Navigasi utama"><ul>
+    <li><a href="index.html#tentang">Tentang</a></li>
+    <li><a href="index.html#jenis">Jenis buku</a></li>
+    <li><a href="index.html#jadwal">Jadwal</a></li>
+    <li><a href="index.html#daftar">Daftar</a></li>
+    <li><a id="authLink" href="login.html" aria-current="page">Masuk</a></li>
+  </ul></nav>
+</div></header>
+<main id="utama"><div class="narrow">
+  <h1>Masuk peserta</h1><p>Kelola dan pantau data donasi buku yang telah terkumpul.</p>
+  <p class="hint">Login simulasi. Demo: <code>peserta</code> / <code>buku123</code></p>
+  <div id="feedback" role="status" aria-live="polite"></div>
+  <form id="formLogin" class="box" novalidate>
+    <div class="field"><label for="username">Username</label><input id="username" name="username" autocomplete="username"></div>
+    <div class="field" style="margin:1rem 0"><label for="password">Kata sandi</label><input id="password" name="password" type="password" autocomplete="current-password"></div>
+    <button class="btn" type="submit">Masuk</button>
+  </form>
+</div></main>
+<footer><div class="wrap"><p>Rak Bersama &copy; 2026 &mdash; proyek Tugas 1 Pemrograman Web. Sawako, NIM 240040050. Data hanya tersimpan di browser Anda.</p></div></footer>
+<script src="js/common.js"></script><script src="js/auth.js"></script>
+</body></html>
