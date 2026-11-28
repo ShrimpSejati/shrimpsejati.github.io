@@ -101,3 +101,8 @@ footer p{margin:0}footer a{color:#f1ca79}
 }
 @media(max-width:480px){.wrap{width:92%}.hero h1{font-size:2.55rem}.hero .btn{width:100%}.hero .btn.alt{margin:.55rem 0 0}.fields{gap:.85rem}form.box{padding:1rem}.narrow{margin:2.5rem auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+.table-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;margin-top:2.5rem}
+.table-head h3{margin:0}
+.btn[disabled]{box-shadow:none}
+#csvStatus{min-height:1.4em;margin:.4rem 0 .8rem}

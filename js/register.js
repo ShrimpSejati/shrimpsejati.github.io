@@ -5,7 +5,6 @@ const tbody = document.querySelector('#tabelDaftar tbody');
 const totalCell = document.getElementById('totalBuku');
 const MAKS_BUKU = 200;
 
-// Aturan validasi tiap kolom: mengembalikan pesan error atau '' jika valid
 const rules = {
   nama: v => v.trim().length < 3 ? 'Nama lengkap minimal 3 karakter.' : /[^\p{L}\s.'-]/u.test(v) ? 'Nama hanya boleh berisi huruf.' : '',
   nim: v => !/^\d{9}$/.test(v.trim()) ? 'NIM harus 9 digit angka.' : '',
@@ -35,7 +34,7 @@ const getValue = name => {
   if (name === 'kondisi') return form.querySelector('input[name="kondisi"]:checked')?.value ?? '';
   return el.value;
 };
-const fieldEls = name => { const el = form.elements[name]; return el.length ? [...el] : [el]; };
+const fieldEls = name => { const el = form.elements[name]; return el instanceof RadioNodeList ? [...el] : [el]; };
 
 function check(name) {
   const msg = rules[name](getValue(name));
@@ -104,3 +103,12 @@ tbody.addEventListener('click', e => {
 
 form.elements.tanggal.min = new Date().toISOString().slice(0, 10);
 renderTable(tbody, totalCell);
+
+// Unduh riwayat donasi sebagai CSV
+const csvBtn = document.getElementById('unduhCsv');
+const csvStatus = document.getElementById('csvStatus');
+csvBtn.addEventListener('click', () => {
+  const list = Store.all();
+  if (!list.length) { csvStatus.textContent = 'Belum ada data untuk diunduh.'; return; }
+  csvStatus.textContent = `${downloadCsv(list)} diunduh (${list.length} baris data).`;
+});

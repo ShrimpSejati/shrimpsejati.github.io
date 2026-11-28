@@ -1,5 +1,5 @@
 'use strict';
-// Kunci Web Storage
+
 const KEY_REGS = 'donorbuku_pendaftaran';   // localStorage: data bertahan walau browser ditutup
 const KEY_SESSION = 'donorbuku_sesi';       // sessionStorage: sesi login hilang saat tab ditutup
 
@@ -24,13 +24,54 @@ const Session = {
   clear() { sessionStorage.removeItem(KEY_SESSION); }
 };
 
+
+const CSV_KOLOM = [
+  ['No', (r, i) => i + 1],
+  ['Nama', r => r.nama],
+  ['NIM', r => r.nim],
+  ['Email', r => r.email],
+  ['Nomor HP', r => r.telepon],
+  ['Jenis Buku', r => r.jenis],
+  ['Jumlah Buku', r => r.jumlah],
+  ['Kondisi', r => r.kondisi],
+  ['Tanggal Penyerahan', r => r.tanggal],
+  ['Catatan', r => r.catatan],
+  ['Waktu Daftar', r => r.dibuat]
+];
+
+function csvCell(nilai) {
+  let s = String(nilai ?? '');
+  // Cegah formula injection di Excel: teks berawalan = + - @ diberi tanda petik (nomor HP tetap utuh)
+  if (/^[=+\-@\t\r]/.test(s) && !/^\+?\d[\d\s-]*$/.test(s)) s = "'" + s;
+  return `"${s.replace(/"/g, '""')}"`;
+}
+
+
+function toCsv(list) {
+  const baris = list.map((r, i) => CSV_KOLOM.map(([, ambil]) => csvCell(ambil(r, i))).join(','));
+  return '\uFEFF' + [CSV_KOLOM.map(([judul]) => csvCell(judul)).join(','), ...baris].join('\r\n');
+}
+
+function downloadCsv(list = Store.all()) {
+  const nama = `donasi-buku-${new Date().toLocaleDateString('sv-SE')}.csv`;   // format YYYY-MM-DD
+  const url = URL.createObjectURL(new Blob([toCsv(list)], { type: 'text/csv;charset=utf-8' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: nama });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+  return nama;
+}
+
 const delay = ms => new Promise(res => setTimeout(res, ms));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmtDate = iso => new Date(iso + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 
-// Tabel pendaftaran dipakai di beranda dan halaman peserta
+
 function renderTable(tbody, tfootCell, { deletable = true } = {}) {
   const list = Store.all();
+  const csvBtn = document.getElementById('unduhCsv');
+  if (csvBtn) csvBtn.disabled = !list.length;      // tombol unduh nonaktif jika belum ada data
   if (!list.length) {
     tbody.innerHTML = `<tr><td colspan="${deletable ? 6 : 5}" class="empty">Belum ada pendaftaran. Isi formulir untuk menjadi donatur pertama.</td></tr>`;
     tfootCell.textContent = 'Total buku: 0';

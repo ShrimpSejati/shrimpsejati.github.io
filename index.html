@@ -98,13 +98,19 @@
     <p><button class="btn" type="submit">Kirim pendaftaran</button> <button class="btn alt" type="reset" style="color:var(--teal)">Kosongkan</button></p>
   </form>
 
-  <h3 style="margin-top:2.5rem">Data pendaftaran</h3>
+  <div class="table-head">
+    <h3>Data pendaftaran</h3>
+    <button class="btn" id="unduhCsv" type="button" disabled>Unduh data (CSV)</button>
+  </div>
+  <p class="hint" id="csvStatus" role="status" aria-live="polite"></p>
   <div class="table-wrap"><table id="tabelDaftar">
     <thead><tr><th scope="col">No</th><th scope="col">Nama</th><th scope="col">Jenis buku</th><th scope="col">Jumlah</th><th scope="col">Penyerahan</th><th scope="col">Aksi</th></tr></thead>
     <tbody></tbody>
     <tfoot><tr><td colspan="6" id="totalBuku"></td></tr></tfoot>
   </table></div>
 </div></section>
+
+
 </main>
 <footer><div class="wrap"><p>Rak Bersama &copy; 2026 &mdash; proyek Tugas 1 Pemrograman Web. I Kadek Gede Hari Anggara, NIM 240040050. Data hanya tersimpan di browser Anda.</p></div></footer>
 <script src="js/common.js"></script><script src="js/register.js"></script>
