@@ -109,3 +109,22 @@ footer p{margin:0}footer a{color:#f1ca79}
 .table-actions{display:flex;flex-wrap:wrap;gap:.6rem}
 .table-actions .btn.alt{margin-left:0;color:var(--green);border-color:var(--green2)}
 .table-actions .btn.alt:hover{background:var(--mint)}
+
+/* Grafik batang per jenis buku (CSS Grid, tanpa library) */
+.chart-card{margin-top:2rem;padding:1.4rem 1.5rem;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 7px 22px rgba(30,65,52,.04)}
+.chart{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;gap:.85rem}
+.bar-row{display:grid;grid-template-columns:minmax(120px,210px) 1fr minmax(96px,auto);align-items:center;gap:.4rem 1rem}
+.bar-label{font:700 .92rem var(--font-head);color:#30483e}
+.bar-track{height:24px;background:var(--mint);border-radius:999px;overflow:hidden}
+.bar-fill{display:block;height:100%;width:var(--w);min-width:8px;border-radius:999px;background:linear-gradient(90deg,var(--green2),var(--green));animation:tumbuh .7s ease-out}
+.bar-row.nol .bar-fill{display:none}
+.bar-row.nol .bar-label,.bar-row.nol .bar-value{color:var(--muted)}
+.bar-value{text-align:right;font-size:.92rem;white-space:nowrap}
+.bar-value small{display:block;color:var(--muted);font-size:.78rem;line-height:1.2}
+@keyframes tumbuh{from{width:0}}
+@media(max-width:560px){
+  .bar-row{grid-template-columns:1fr auto}
+  .bar-label{grid-column:1/-1}
+  .bar-value small{display:inline;margin-left:.3rem}
+}
+@media(prefers-reduced-motion:reduce){.bar-fill{animation:none}}

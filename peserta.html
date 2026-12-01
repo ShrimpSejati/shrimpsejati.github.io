@@ -8,7 +8,7 @@
   <a class="brand" href="index.html">Rak Bersama</a>
   <nav aria-label="Navigasi utama"><ul>
     <li><a href="index.html#tentang">Tentang</a></li>
-    <li><a href="index.html#jenis">Jenis buku</a></li>
+    <li><a href="index.html#jenis-buku">Jenis buku</a></li>
     <li><a href="index.html#jadwal">Jadwal</a></li>
     <li><a href="index.html#daftar">Daftar</a></li>
     <li><a id="authLink" href="login.html" aria-current="page">Masuk</a></li>
@@ -27,6 +27,12 @@
       <div class="stat"><b id="statBuku">0</b>buku dijanjikan</div>
       <div class="stat"><strong>Rincian per jenis</strong><ul id="rincian"></ul></div>
     </div>
+    <section class="chart-card" aria-labelledby="judulGrafik">
+      <h2 id="judulGrafik" style="font-size:1.45rem;margin:0 0 .2rem">Statistik per jenis buku</h2>
+      <p class="hint">Jumlah buku yang dijanjikan untuk tiap jenis, diurutkan dari yang terbanyak.</p>
+      <ol class="chart" id="grafikJenis"></ol>
+      <p class="empty" id="grafikKosong" hidden>Belum ada data donasi untuk ditampilkan.</p>
+    </section>
     <h2 style="font-size:1.45rem;margin:2.2rem 0 1rem">Daftar donasi masuk</h2><div class="table-wrap"><table id="tabelPeserta">
       <thead><tr><th scope="col">No</th><th scope="col">Nama</th><th scope="col">Jenis buku</th><th scope="col">Jumlah</th><th scope="col">Penyerahan</th></tr></thead>
       <tbody></tbody><tfoot><tr><td colspan="5" id="totalBuku"></td></tr></tfoot>
