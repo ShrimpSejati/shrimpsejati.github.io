@@ -5,6 +5,7 @@ const tbody = document.querySelector('#tabelDaftar tbody');
 const totalCell = document.getElementById('totalBuku');
 const MAKS_BUKU = 200;
 
+// Aturan validasi tiap kolom: mengembalikan pesan error atau '' jika valid
 const rules = {
   nama: v => v.trim().length < 3 ? 'Nama lengkap minimal 3 karakter.' : /[^\p{L}\s.'-]/u.test(v) ? 'Nama hanya boleh berisi huruf.' : '',
   nim: v => !/^\d{9}$/.test(v.trim()) ? 'NIM harus 9 digit angka.' : '',
@@ -43,7 +44,7 @@ function check(name) {
   return msg;
 }
 
-
+// Validasi saat pengguna selesai mengisi kolom
 Object.keys(rules).forEach(name => {
   fieldEls(name).forEach(el => {
     el.addEventListener('change', () => check(name));
@@ -51,7 +52,7 @@ Object.keys(rules).forEach(name => {
   });
 });
 
-
+// Simulasi pengiriman ke server (async)
 async function kirim(data) {
   await delay(700);
   const list = Store.all();
@@ -111,4 +112,11 @@ csvBtn.addEventListener('click', () => {
   const list = Store.all();
   if (!list.length) { csvStatus.textContent = 'Belum ada data untuk diunduh.'; return; }
   csvStatus.textContent = `${downloadCsv(list)} diunduh (${list.length} baris data).`;
+});
+
+// Unduh riwayat donasi sebagai file Excel (.xlsx)
+document.getElementById('unduhXlsx').addEventListener('click', () => {
+  const list = Store.all();
+  if (!list.length) { csvStatus.textContent = 'Belum ada data untuk diunduh.'; return; }
+  csvStatus.textContent = `${downloadXlsx(list)} diunduh (${list.length} baris data).`;
 });
