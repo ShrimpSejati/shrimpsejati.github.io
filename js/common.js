@@ -70,8 +70,8 @@ const fmtDate = iso => new Date(iso + 'T00:00:00').toLocaleDateString('id-ID', {
 
 function renderTable(tbody, tfootCell, { deletable = true } = {}) {
   const list = Store.all();
-  const csvBtn = document.getElementById('unduhCsv');
-  if (csvBtn) csvBtn.disabled = !list.length;      // tombol unduh nonaktif jika belum ada data
+  // tombol unduh (CSV/Excel) nonaktif jika belum ada data
+  document.querySelectorAll('[data-butuh-data]').forEach(b => { b.disabled = !list.length; });
   if (!list.length) {
     tbody.innerHTML = `<tr><td colspan="${deletable ? 6 : 5}" class="empty">Belum ada pendaftaran. Isi formulir untuk menjadi donatur pertama.</td></tr>`;
     tfootCell.textContent = 'Total buku: 0';

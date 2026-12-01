@@ -39,7 +39,7 @@
     <p>ITB Stikom Bali dan YozoraFundraiser.</p>
   </div>
   <figure>
-      <img src="assets/donasibuku.jpg" alt="donasibuku" width="400" height="260"> 
+      <img src="assets/donasibuku.jpg" alt="donasibuku" width="400" height="260">
     <figcaption>Kegiatan Donasi Sebelumnya oleh ITB Stikom Bali(gambar hanya contoh).</figcaption>
   </figure>
 </div></section>
@@ -100,7 +100,10 @@
 
   <div class="table-head">
     <h3>Data pendaftaran</h3>
-    <button class="btn" id="unduhCsv" type="button" disabled>Unduh data (CSV)</button>
+    <div class="table-actions">
+      <button class="btn" id="unduhXlsx" type="button" data-butuh-data disabled>Unduh Excel (.xlsx)</button>
+      <button class="btn alt" id="unduhCsv" type="button" data-butuh-data disabled>Unduh CSV</button>
+    </div>
   </div>
   <p class="hint" id="csvStatus" role="status" aria-live="polite"></p>
   <div class="table-wrap"><table id="tabelDaftar">
@@ -113,5 +116,5 @@
 
 </main>
 <footer><div class="wrap"><p>Rak Bersama &copy; 2026 &mdash; proyek Tugas 1 Pemrograman Web. I Kadek Gede Hari Anggara, NIM 240040050. Data hanya tersimpan di browser Anda.</p></div></footer>
-<script src="js/common.js"></script><script src="js/register.js"></script>
+<script src="js/common.js"></script><script src="js/export-xlsx.js"></script><script src="js/register.js"></script>
 </body></html>

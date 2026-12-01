@@ -106,3 +106,6 @@ footer p{margin:0}footer a{color:#f1ca79}
 .table-head h3{margin:0}
 .btn[disabled]{box-shadow:none}
 #csvStatus{min-height:1.4em;margin:.4rem 0 .8rem}
+.table-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.table-actions .btn.alt{margin-left:0;color:var(--green);border-color:var(--green2)}
+.table-actions .btn.alt:hover{background:var(--mint)}
