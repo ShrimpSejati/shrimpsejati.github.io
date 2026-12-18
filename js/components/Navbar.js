@@ -23,7 +23,6 @@ export function Navbar() {
   const linkKeranjang = h('a', { class: 'ikon', href: '#/keranjang' }, '🛒', badgeKeranjang);
   const linkAkun = h('a', { class: 'ikon', href: '#/pesanan', 'aria-label': 'Pesanan saya' }, '👤');
 
-  // One-way binding: tampilan lencana mengikuti state
   function perbarui(s = getState()) {
     const k = jumlahKeranjang(s), w = s.wishlist.length;
     badgeKeranjang.textContent = k; badgeKeranjang.hidden = !k;
