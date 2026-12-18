@@ -6,3 +6,4 @@ export function Footer() {
       h('a', { href: 'https://www.gramedia.com/categories/buku', target: '_blank', rel: 'noopener' }, 'Gramedia.com'),
       ' (cuplikan API resmi). Sampul, harga, dan judul milik Gramedia dan penerbit.')));
 }
+// Footer: hak cipta, disclaimer, dsb.
