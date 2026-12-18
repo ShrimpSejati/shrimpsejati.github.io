@@ -1,4 +1,4 @@
-// Router hash sederhana untuk SPA: #/path/:param?kunci=nilai
+
 import { getState, subscribe } from './state.js';
 
 export function parseHash(hash = location.hash) {
