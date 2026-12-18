@@ -1,0 +1,27 @@
+[
+  {
+    "nama": "Novel",
+    "ikon": "📖",
+    "deskripsi": "Fiksi, misteri, dan sastra"
+  },
+  {
+    "nama": "Self-Improvement",
+    "ikon": "🌱",
+    "deskripsi": "Kebiasaan dan pengembangan diri"
+  },
+  {
+    "nama": "Pendidikan",
+    "ikon": "🎓",
+    "deskripsi": "Buku belajar dan pengetahuan"
+  },
+  {
+    "nama": "Anak-Anak",
+    "ikon": "🧸",
+    "deskripsi": "Bacaan untuk si kecil"
+  },
+  {
+    "nama": "Lainnya",
+    "ikon": "✨",
+    "deskripsi": "Koleksi pilihan lain"
+  }
+]

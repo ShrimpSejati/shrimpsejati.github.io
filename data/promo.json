@@ -1,0 +1,23 @@
+[
+  {
+    "id": "year-end",
+    "judul": "Year End Sale",
+    "periode": "1 - 31 Desember 2026",
+    "diskonMin": 20,
+    "deskripsi": "Diskon 20% atau lebih untuk buku pilihan."
+  },
+  {
+    "id": "mega",
+    "judul": "Mega Diskon 30%",
+    "periode": "15 - 24 Desember 2026",
+    "diskonMin": 30,
+    "deskripsi": "Buku misteri dan novel dengan diskon 30% ke atas."
+  },
+  {
+    "id": "super",
+    "judul": "Super Hemat 70%",
+    "periode": "Sampai stok habis",
+    "diskonMin": 70,
+    "deskripsi": "Harga paling miring untuk koleksi terbatas."
+  }
+]

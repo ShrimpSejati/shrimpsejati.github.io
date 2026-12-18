@@ -1,0 +1,9 @@
+{
+  "name": "booknest-spa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "BookNest: SPA toko buku online (HTML, CSS, JavaScript native)",
+  "scripts": { "test": "node --test" },
+  "devDependencies": { "jsdom": "^26.0.0" }
+}
