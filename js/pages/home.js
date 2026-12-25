@@ -8,7 +8,7 @@ export async function HomePage(ctx) {
   const [buku, kategori, promo] = await Promise.all([getBuku(), getKategori(), getPromo()]);
   const maksDiskon = Math.max(...buku.map(b => b.diskon));
 
-  // Rekomendasi mengikuti wishlist (one-way binding)
+  // Rekomendasi mengikuti wishlist
   const rekom = h('section', { 'aria-labelledby': 'judul-rekom' });
   const isiRekom = () => rekom.replaceChildren(
     h('div', { class: 'judul' }, h('h2', { id: 'judul-rekom' }, getState().wishlist.length ? 'Rekomendasi dari Wishlist-mu' : 'Rekomendasi Untukmu')),
