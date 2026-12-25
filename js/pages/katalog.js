@@ -10,7 +10,6 @@ export async function KatalogPage(ctx) {
   if (ctx.query.q !== undefined) setFilter({ q: ctx.query.q });              // #/katalog?q=atomic
   const f = () => getState().filter;
 
-  // Two-way binding: input -> state (oninput), state -> input (ctx.bind di bawah)
   const input = h('input', { id: 'q', type: 'search', value: f().q, placeholder: 'Judul, penulis, atau kategori', oninput: e => setFilter({ q: e.target.value }) });
   const pilihKategori = h('select', { id: 'kategori', onchange: e => setFilter({ kategori: e.target.value }) },
     h('option', { value: '' }, 'Semua kategori'), kategori.map(k => h('option', { value: k.nama }, k.nama)));
