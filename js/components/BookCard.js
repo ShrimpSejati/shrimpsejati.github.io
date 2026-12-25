@@ -31,7 +31,6 @@ function lihatCepat(b) {
              ...(b.stok ? [{ teks: 'Tambah ke Keranjang', onClick: () => tambahDenganToast(b) }] : [])] });
 }
 
-// Kartu buku reusable: dipakai di beranda, katalog, best seller, promo, wishlist, dan detail (buku serupa)
 export function BookCard(b, { rank } = {}) {
   return h('article', { class: 'kartu' },
     h('div', { class: 'cover' },
